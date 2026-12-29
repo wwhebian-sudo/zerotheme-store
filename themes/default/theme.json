@@ -3,7 +3,7 @@
   "name": "原厂默认",
   "author": "hebian",
   "version": "1.0.0",
-  "desc": "官方纯黑极简风格",
+  "desc": "官方纯黑极简风格（还原默认壁纸与音效）",
   "home_bg": "#000000",
   "surface": "#16181D",
   "accent": "#F2C94C",
@@ -15,5 +15,7 @@
   "osd_bg": "#20242C",
   "osd_bar_bg": "#555C66",
   "osd_border": "#3A404A",
-  "loading_bg": "#1F3A5F"
+  "loading_bg": "#1F3A5F",
+  "category": "官方默认",
+  "has_audio": false
 }

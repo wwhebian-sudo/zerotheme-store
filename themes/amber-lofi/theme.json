@@ -1,0 +1,30 @@
+{
+  "id": "amber-lofi",
+  "name": "暖阳和风书房",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "治愈风景",
+  "desc": "金色午后黑胶与暖窗光影 · 含温暖 Lo-Fi 音效",
+  "home_bg": "#1C130C",
+  "surface": "#2B1D12",
+  "accent": "#F59E0B",
+  "card_border_center": "#FBBF24",
+  "card_border_side": "#5C3D24",
+  "title_text": "#FEF3C7",
+  "slider_bg": "#362417",
+  "toast_bg": "#422A16",
+  "osd_bg": "#261910",
+  "osd_bar_bg": "#593B22",
+  "osd_border": "#F59E0B",
+  "loading_bg": "#422A16",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

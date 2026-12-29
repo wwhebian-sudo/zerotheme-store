@@ -1,0 +1,30 @@
+{
+  "id": "summer-meadow",
+  "name": "夏日晴空草甸",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "治愈风景",
+  "desc": "碧蓝积雨云与绿野小屋 · 含清脆木琴交互音效",
+  "home_bg": "#12344D",
+  "surface": "#19435E",
+  "accent": "#4ADE80",
+  "card_border_center": "#FFFFFF",
+  "card_border_side": "#60A5FA",
+  "title_text": "#FFFFFF",
+  "slider_bg": "#1E4D6B",
+  "toast_bg": "#144A39",
+  "osd_bg": "#153852",
+  "osd_bar_bg": "#2A628A",
+  "osd_border": "#4ADE80",
+  "loading_bg": "#144A39",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

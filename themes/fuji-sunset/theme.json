@@ -1,0 +1,30 @@
+{
+  "id": "fuji-sunset",
+  "name": "落日富士",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "日系插画",
+  "desc": "珊瑚橙晚霞与富士湖面倒影 · 含日系风铃开关机音效",
+  "home_bg": "#1B1325",
+  "surface": "#2A1B33",
+  "accent": "#FB923C",
+  "card_border_center": "#FDBA74",
+  "card_border_side": "#5A334A",
+  "title_text": "#FFF7ED",
+  "slider_bg": "#36223F",
+  "toast_bg": "#4A2738",
+  "osd_bg": "#281A31",
+  "osd_bar_bg": "#59344E",
+  "osd_border": "#FB923C",
+  "loading_bg": "#4A2738",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

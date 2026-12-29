@@ -1,0 +1,30 @@
+{
+  "id": "synthwave-84",
+  "name": "复古合成波 84",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "复古潮流",
+  "desc": "80s 落日公路与霓虹网格 · 含复古方波琶音音效",
+  "home_bg": "#120724",
+  "surface": "#1F0E3B",
+  "accent": "#F472B6",
+  "card_border_center": "#F472B6",
+  "card_border_side": "#4C1D95",
+  "title_text": "#FDF2F8",
+  "slider_bg": "#2A124D",
+  "toast_bg": "#3B1152",
+  "osd_bg": "#1B0B33",
+  "osd_bar_bg": "#4A1E6E",
+  "osd_border": "#F472B6",
+  "loading_bg": "#3B1152",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

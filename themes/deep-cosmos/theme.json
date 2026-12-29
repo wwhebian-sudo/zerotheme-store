@@ -1,0 +1,30 @@
+{
+  "id": "deep-cosmos",
+  "name": "深空星云",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "霓虹科幻",
+  "desc": "青紫星云与环状行星 · 含空灵宇宙泛音音效包",
+  "home_bg": "#050914",
+  "surface": "#0E162B",
+  "accent": "#38BDF8",
+  "card_border_center": "#67E8F9",
+  "card_border_side": "#2E2659",
+  "title_text": "#ECFEFF",
+  "slider_bg": "#141F3B",
+  "toast_bg": "#15264A",
+  "osd_bg": "#0C1428",
+  "osd_bar_bg": "#24355E",
+  "osd_border": "#38BDF8",
+  "loading_bg": "#15264A",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}
