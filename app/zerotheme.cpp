@@ -365,9 +365,9 @@ static bool apply_theme_native_fast(const ThemeMeta &t) {
             }
         }
     }
-    // 5. Trigger desktop wallpaper update asynchronously (non-blocking)
-    std::string wp_cmd = "DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000 "
-                         "pcmanfm --set-wallpaper=\"" + wp + "\" --wallpaper-mode=crop >/dev/null 2>&1 &";
+    // 5. Trigger desktop wallpaper update fully detached from process group
+    std::string wp_cmd = "setsid sh -c 'DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000 "
+                         "pcmanfm --set-wallpaper=\"" + wp + "\" --wallpaper-mode=crop' >/dev/null 2>&1 </dev/null &";
     std::system(wp_cmd.c_str());
     return true;
 }
@@ -1001,18 +1001,30 @@ static int run_gui() {
                         apply_theme_native_fast(themes[sel]);
                         active_id = themes[sel].id;
                         draw_transition("正在应用「" + themes[sel].name + "」", "正在平滑重启启动器...", 75, ac);
-                        std::system("pid=$(pidof M5CardputerZero-APPLaunch); [ -n \"$pid\" ] && kill $pid >/dev/null 2>&1 &");
-                        for (int p = 80; p <= 100; p += 5) {
-                            usleep(35000);
+                        for (int p = 80; p <= 100; p += 10) {
+                            usleep(30000);
                             draw_transition("正在应用「" + themes[sel].name + "」", "即将进入新主题...", p, ac);
                         }
+                        if (kb_fd >= 0) {
+                            struct input_event drain{};
+                            while (::read(kb_fd, &drain, sizeof(drain)) == sizeof(drain)) {}
+                            ::close(kb_fd); kb_fd = -1;
+                        }
+                        if (cv.fb_fd >= 0) { ::close(cv.fb_fd); cv.fb_fd = -1; }
+                        std::system("setsid sh -c 'sleep 0.25 && systemctl --user restart APPLaunch.service' >/dev/null 2>&1 </dev/null &");
                         running = false;
                     }
                 } else if (tab == 1 && !wallpapers.empty()) {
                     toast = "正在应用壁纸并重启启动器...";
                     render();
                     apply_custom_wallpaper(wallpapers[sel_wp]);
-                    std::system("(sleep 0.3 && kill $(pidof M5CardputerZero-APPLaunch)) >/dev/null 2>&1 &");
+                    if (kb_fd >= 0) {
+                        struct input_event drain{};
+                        while (::read(kb_fd, &drain, sizeof(drain)) == sizeof(drain)) {}
+                        ::close(kb_fd); kb_fd = -1;
+                    }
+                    if (cv.fb_fd >= 0) { ::close(cv.fb_fd); cv.fb_fd = -1; }
+                    std::system("setsid sh -c 'sleep 0.25 && systemctl --user restart APPLaunch.service' >/dev/null 2>&1 </dev/null &");
                     running = false;
                 } else if (tab == 2) {
                     if (sel_tool == 0) {
@@ -1063,7 +1075,13 @@ static int run_gui() {
                         active_id = "default";
                         cv.fill_rect(58, 98, 204, 8, ac_r);
                         cv.present();
-                        std::system("pid=$(pidof M5CardputerZero-APPLaunch); [ -n \"$pid\" ] && kill $pid >/dev/null 2>&1 &");
+                        if (kb_fd >= 0) {
+                            struct input_event drain{};
+                            while (::read(kb_fd, &drain, sizeof(drain)) == sizeof(drain)) {}
+                            ::close(kb_fd); kb_fd = -1;
+                        }
+                        if (cv.fb_fd >= 0) { ::close(cv.fb_fd); cv.fb_fd = -1; }
+                        std::system("setsid sh -c 'sleep 0.25 && systemctl --user restart APPLaunch.service' >/dev/null 2>&1 </dev/null &");
                         running = false;
                     }
                 }
@@ -1075,7 +1093,11 @@ static int run_gui() {
         if (changed) render();
     }
 
-    if (kb_fd >= 0) ::close(kb_fd);
+    if (kb_fd >= 0) {
+        struct input_event drain{};
+        while (::read(kb_fd, &drain, sizeof(drain)) == sizeof(drain)) {}
+        ::close(kb_fd);
+    }
     return 0;
 }
 
