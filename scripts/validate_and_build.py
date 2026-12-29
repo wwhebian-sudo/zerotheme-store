@@ -38,17 +38,40 @@ AUDIO_MAP = {
 
 
 def build_pretranscoded_audio(tdir, tmp_dir):
-    """Pre-transcode theme WAVs to all APPLaunch slots (including MP3) during packaging."""
-    import subprocess
-    if not shutil.which("ffmpeg"):
-        return []
+    """Normalize key SFX peak to -11dB (leaving startup/shutdown untouched) and pre-transcode MP3 slots."""
+    import subprocess, struct, wave
     src_dir = os.path.join(tdir, "audio")
     if not os.path.isdir(src_dir):
         return []
-    out_files = []
     os.makedirs(tmp_dir, exist_ok=True)
+    target_peak = 10 ** (-11.0 / 20.0)
+    norm_srcs = {}
+    for kf in ("select.wav", "click.wav", "enter.wav"):
+        sp = os.path.join(src_dir, kf)
+        if not os.path.isfile(sp):
+            continue
+        try:
+            with wave.open(sp, "rb") as wf:
+                params = wf.getparams()
+                fr = wf.readframes(wf.getnframes())
+            vals = struct.unpack("<" + "h" * (len(fr) // 2), fr)
+            if vals:
+                pk = max(abs(v) for v in vals) / 32768.0
+                if pk > target_peak:
+                    g = target_peak / pk
+                    scaled = [max(-32767, min(32767, int(v * g))) for v in vals]
+                    np = os.path.join(tmp_dir, f"_norm_{kf}")
+                    with wave.open(np, "wb") as wf:
+                        wf.setparams(params)
+                        wf.writeframes(struct.pack("<" + "h" * len(scaled), *scaled))
+                    norm_srcs[kf] = np
+        except Exception:
+            pass
+    if not shutil.which("ffmpeg"):
+        return []
+    out_files = []
     for src_name, targets in AUDIO_MAP.items():
-        src = os.path.join(src_dir, src_name)
+        src = norm_srcs.get(src_name) or os.path.join(src_dir, src_name)
         if not os.path.isfile(src):
             continue
         for tname in targets:
@@ -153,6 +176,7 @@ header{{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:r
 .nav{{max-width:1160px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}}
 .brand{{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.3px}}
 .logo{{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#22d3ee,#a855f7 55%,#fb923c);display:grid;place-items:center;font-size:14px;color:#fff;box-shadow:0 6px 18px rgba(34,211,238,.35)}}
+.count-pill{{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:#7ce8fb;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}}
 .search{{flex:1;min-width:180px;max-width:340px;margin-left:auto;background:#0e1420;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--fg);outline:none;font-size:13px}}
 .search:focus{{border-color:var(--accent)}}
 .btn-gh{{background:#1c273a;color:var(--fg);text-decoration:none;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600}}
@@ -199,7 +223,7 @@ header{{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:r
 <body>
 <header>
   <div class="nav">
-    <div class="brand"><div class="logo">ZT</div><span>ZeroTheme 主题商店</span></div>
+    <div class="brand"><div class="logo">ZT</div><span>ZeroTheme 主题商店</span><span class="count-pill" id="totalBadge">共 {len(registry["themes"])} 套</span></div>
     <input id="q" class="search" placeholder="搜索主题名、作者、风格..."/>
     <a class="btn-gh" href="https://github.com/wwhebian-sudo/zerotheme-store#readme" target="_blank">投稿 / PR 上架</a>
   </div>
@@ -261,6 +285,7 @@ function renderGrid() {{
     (curCat === "全部" || t.category === curCat) &&
     (!q || (t.name + t.desc + t.author + t.id + (t.category||"")).toLowerCase().includes(q))
   );
+  document.getElementById("totalBadge").textContent = (list.length === THEMES.length) ? `共 ${{THEMES.length}} 套` : `显示 ${{list.length}} / ${{THEMES.length}} 套`;
   document.getElementById("grid").innerHTML = list.map(t => `
     <article class="card" onclick="openById('${{t.id}}')">
       <div class="thumb">

@@ -725,8 +725,10 @@ static int run_gui() {
                     cv.draw_border(cx, cy, cw, ch, is_sel ? accent : line, is_sel ? 2 : 1);
                 }
                 int pages = ((int)themes.size() + 3) / 4;
-                std::string pg = "第 " + std::to_string(page + 1) + "/" + std::to_string(pages) + " 页";
-                cv.draw_text(258, 138, pg, muted, 9);
+                std::string pg = en
+                    ? (std::to_string(themes.size()) + " themes · " + std::to_string(page + 1) + "/" + std::to_string(pages))
+                    : ("共 " + std::to_string(themes.size()) + " 套 · " + std::to_string(page + 1) + "/" + std::to_string(pages));
+                cv.draw_text(218, 138, pg, muted, 9);
             }
         } else if (tab == 1) {
             // 2x2 Wallpaper Thumbnail Grid (matching Theme Store look!)
