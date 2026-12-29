@@ -1,0 +1,30 @@
+{
+  "id": "gta6-vice",
+  "name": "罪恶都市 VI",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "游戏典藏",
+  "desc": "迈阿密海滩日落跑车与霓虹棕榈 · 含 80s 合成器大七和弦音效",
+  "home_bg": "#13081C",
+  "surface": "#21102F",
+  "accent": "#FF4FA3",
+  "card_border_center": "#FF9F43",
+  "card_border_side": "#4C1D6E",
+  "title_text": "#FFF2FA",
+  "slider_bg": "#2B1440",
+  "toast_bg": "#3A1344",
+  "osd_bg": "#1E0D2B",
+  "osd_bar_bg": "#4C1D6E",
+  "osd_border": "#FF4FA3",
+  "loading_bg": "#3A1344",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

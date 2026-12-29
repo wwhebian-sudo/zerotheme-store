@@ -1,0 +1,30 @@
+{
+  "id": "cs2-tactical",
+  "name": "CS2 战术",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "战术竞技",
+  "desc": "经典橙蓝竞技HUD · 含清脆准星确认音",
+  "home_bg": "#0C1118",
+  "surface": "#151E2B",
+  "accent": "#F97316",
+  "card_border_center": "#FB923C",
+  "card_border_side": "#2B3B52",
+  "title_text": "#FFF7ED",
+  "slider_bg": "#1C2838",
+  "toast_bg": "#4A2510",
+  "osd_bg": "#121A26",
+  "osd_bar_bg": "#2E3F59",
+  "osd_border": "#F97316",
+  "loading_bg": "#4A2510",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

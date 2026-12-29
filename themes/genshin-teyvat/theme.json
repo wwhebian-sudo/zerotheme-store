@@ -1,0 +1,30 @@
+{
+  "id": "genshin-teyvat",
+  "name": "原神·提瓦特",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "开放世界",
+  "desc": "蒙德青空与微风 · 含空灵竖琴开机音效",
+  "home_bg": "#0F2233",
+  "surface": "#18334D",
+  "accent": "#7DD3FC",
+  "card_border_center": "#BAE6FD",
+  "card_border_side": "#3B6B8C",
+  "title_text": "#F0F9FF",
+  "slider_bg": "#1E3F5E",
+  "toast_bg": "#19435E",
+  "osd_bg": "#142D45",
+  "osd_bar_bg": "#2B567A",
+  "osd_border": "#7DD3FC",
+  "loading_bg": "#19435E",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

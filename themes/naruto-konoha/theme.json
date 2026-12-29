@@ -1,0 +1,30 @@
+{
+  "id": "naruto-konoha",
+  "name": "火影·木叶",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "热血动漫",
+  "desc": "旋涡夕阳与木叶飞舞 · 含忍者长笛音效",
+  "home_bg": "#1F110A",
+  "surface": "#331C10",
+  "accent": "#F97316",
+  "card_border_center": "#FB923C",
+  "card_border_side": "#6B3418",
+  "title_text": "#FFF7ED",
+  "slider_bg": "#402314",
+  "toast_bg": "#5C2610",
+  "osd_bg": "#29160D",
+  "osd_bar_bg": "#6E3519",
+  "osd_border": "#F97316",
+  "loading_bg": "#5C2610",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

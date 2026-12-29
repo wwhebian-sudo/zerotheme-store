@@ -1,0 +1,30 @@
+{
+  "id": "zelda-botw",
+  "name": "旷野之息",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "游戏典藏",
+  "desc": "海拉鲁晨曦双子山与希卡之塔 · 含钢琴开机音与希卡石板音效",
+  "home_bg": "#0E1F1A",
+  "surface": "#162E27",
+  "accent": "#38BDF8",
+  "card_border_center": "#F5D061",
+  "card_border_side": "#2E5B4D",
+  "title_text": "#F7F3E3",
+  "slider_bg": "#1A382F",
+  "toast_bg": "#14353E",
+  "osd_bg": "#102620",
+  "osd_bar_bg": "#284D42",
+  "osd_border": "#F5D061",
+  "loading_bg": "#14353E",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

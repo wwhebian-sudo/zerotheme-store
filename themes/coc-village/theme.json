@@ -1,0 +1,30 @@
+{
+  "id": "coc-village",
+  "name": "部落冲突",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "策略塔防",
+  "desc": "部落金盾与绿野 · 含号角战鼓开机音效",
+  "home_bg": "#141F12",
+  "surface": "#22331E",
+  "accent": "#FBBF24",
+  "card_border_center": "#FDE047",
+  "card_border_side": "#4D6B3C",
+  "title_text": "#FEFCE8",
+  "slider_bg": "#2B4024",
+  "toast_bg": "#4A3B12",
+  "osd_bg": "#1D2C1A",
+  "osd_bar_bg": "#46613A",
+  "osd_border": "#FBBF24",
+  "loading_bg": "#4A3B12",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

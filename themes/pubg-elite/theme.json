@@ -1,0 +1,30 @@
+{
+  "id": "pubg-elite",
+  "name": "和平精英",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "战术竞技",
+  "desc": "战术空投黄黑涂装 · 含军用雷达交互音效",
+  "home_bg": "#121417",
+  "surface": "#1E2228",
+  "accent": "#FACC15",
+  "card_border_center": "#FACC15",
+  "card_border_side": "#3F4652",
+  "title_text": "#FEFCE8",
+  "slider_bg": "#272C34",
+  "toast_bg": "#3B3210",
+  "osd_bg": "#1C2026",
+  "osd_bar_bg": "#3E4552",
+  "osd_border": "#FACC15",
+  "loading_bg": "#3B3210",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

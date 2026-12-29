@@ -1,0 +1,30 @@
+{
+  "id": "hok-glory",
+  "name": "王者荣耀",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "竞技MOBA",
+  "desc": "荣耀金红云端战场 · 含史诗铜管开机音效",
+  "home_bg": "#1A0E0A",
+  "surface": "#2C1810",
+  "accent": "#F5B841",
+  "card_border_center": "#F5B841",
+  "card_border_side": "#7C2D12",
+  "title_text": "#FFFBEB",
+  "slider_bg": "#3B2014",
+  "toast_bg": "#4A1E14",
+  "osd_bg": "#28140E",
+  "osd_bar_bg": "#5C2A1A",
+  "osd_border": "#F5B841",
+  "loading_bg": "#4A1E14",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

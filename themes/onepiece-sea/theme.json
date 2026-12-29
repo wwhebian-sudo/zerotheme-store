@@ -1,0 +1,30 @@
+{
+  "id": "onepiece-sea",
+  "name": "海贼王·航路",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "热血动漫",
+  "desc": "草帽红金伟大航路 · 含热血铜管起航音",
+  "home_bg": "#0C2038",
+  "surface": "#163459",
+  "accent": "#FACC15",
+  "card_border_center": "#EF4444",
+  "card_border_side": "#1E528A",
+  "title_text": "#FEFCE8",
+  "slider_bg": "#1A3E6B",
+  "toast_bg": "#7C1F1F",
+  "osd_bg": "#122B4A",
+  "osd_bar_bg": "#2C5E96",
+  "osd_border": "#FACC15",
+  "loading_bg": "#7C1F1F",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

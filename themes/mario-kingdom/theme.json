@@ -1,0 +1,30 @@
+{
+  "id": "mario-kingdom",
+  "name": "超级马里奥",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "经典冒险",
+  "desc": "蘑菇王国红蓝金 · 含经典金币叮咚音效",
+  "home_bg": "#142B52",
+  "surface": "#1E3F73",
+  "accent": "#EF4444",
+  "card_border_center": "#FACC15",
+  "card_border_side": "#2563EB",
+  "title_text": "#FFFFFF",
+  "slider_bg": "#254E8A",
+  "toast_bg": "#7F1D1D",
+  "osd_bg": "#193663",
+  "osd_bar_bg": "#3B82F6",
+  "osd_border": "#FACC15",
+  "loading_bg": "#7F1D1D",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}

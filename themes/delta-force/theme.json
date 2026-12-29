@@ -1,0 +1,30 @@
+{
+  "id": "delta-force",
+  "name": "三角洲行动",
+  "author": "hebian",
+  "version": "2.0.0",
+  "category": "战术竞技",
+  "desc": "黑绿夜视特战风 · 含特勤HUD短促提示音",
+  "home_bg": "#07120E",
+  "surface": "#0E211A",
+  "accent": "#10B981",
+  "card_border_center": "#34D399",
+  "card_border_side": "#1E4235",
+  "title_text": "#ECFDF5",
+  "slider_bg": "#132B22",
+  "toast_bg": "#0D3829",
+  "osd_bg": "#0B1B15",
+  "osd_bar_bg": "#1D4738",
+  "osd_border": "#10B981",
+  "loading_bg": "#0D3829",
+  "has_audio": true,
+  "audio": {
+    "startup": "audio/startup.wav",
+    "shutdown": "audio/shutdown.wav",
+    "click": "audio/click.wav",
+    "select": "audio/select.wav",
+    "enter": "audio/enter.wav",
+    "lock": "audio/lock.wav",
+    "unlock": "audio/unlock.wav"
+  }
+}
