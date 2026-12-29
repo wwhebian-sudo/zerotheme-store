@@ -1,0 +1,62 @@
+name: 投稿新主题 (Submit a Theme)
+description: 无需使用 Git 或 Pull Request，填写表单即可向 ZeroTheme 主题商店投稿！
+title: "[Theme] 主题名称"
+labels: ["theme-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 Cardputer Zero 制作主题！请先阅读 [投稿规范](https://github.com/wwhebian-sudo/zerotheme-store#readme)。
+        **安全规则**：仅允许 `.json` / `.png` / `.jpg` / `.wav` / `.mp3` / `.gif`，总大小 ≤ 5MB，严禁任何脚本或可执行文件。
+  - type: input
+    id: theme_id
+    attributes:
+      label: 主题 ID（小写字母、数字、连字符）
+      placeholder: 例如：pixel-sunset
+    validations:
+      required: true
+  - type: input
+    id: theme_name
+    attributes:
+      label: 主题显示名称
+      placeholder: 例如：像素落日
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 游戏典藏
+        - 竞技MOBA
+        - 战术竞技
+        - 开放世界
+        - 热血动漫
+        - 霓虹科幻
+        - 日系插画
+        - 治愈风景
+        - 复古潮流
+        - DIY分享
+    validations:
+      required: true
+  - type: input
+    id: accent
+    attributes:
+      label: 主题强调色（#RRGGBB）
+      placeholder: 例如：#22D3EE
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 主题简介与特色（是否包含开关机音效/开机动画）
+      placeholder: 简单介绍一下你的配色思路和音效特色...
+    validations:
+      required: true
+  - type: textarea
+    id: attachment
+    attributes:
+      label: 上传 .ztheme 主题包或壁纸图片（直接拖拽到此输入框）
+      placeholder: 直接把制作好的 .ztheme 或 320x170 图片拖到这里上传即可
+    validations:
+      required: true

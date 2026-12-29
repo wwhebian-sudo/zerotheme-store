@@ -16,7 +16,7 @@ DIST_DIR = os.path.join(ROOT, "dist")
 PKG_DIR = os.path.join(DIST_DIR, "packages")
 PREV_DIR = os.path.join(DIST_DIR, "previews")
 
-ALLOWED_EXTS = {".json", ".png", ".jpg", ".jpeg", ".wav", ".mp3"}
+ALLOWED_EXTS = {".json", ".png", ".jpg", ".jpeg", ".wav", ".mp3", ".gif"}
 MAX_THEME_BYTES = 5 * 1024 * 1024
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,31}$")
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -26,6 +26,47 @@ COLOR_KEYS = [
     "card_border_side", "title_text", "slider_bg",
     "toast_bg", "osd_bg", "osd_bar_bg", "osd_border", "loading_bg",
 ]
+AUDIO_MAP = {
+    "startup.wav": ["Ding2.wav", "startup.mp3"],
+    "shutdown.wav": ["shutdown.wav"],
+    "click.wav": ["click.wav", "launch-wizard-key.wav"],
+    "select.wav": ["key_back.wav", "select.mp3", "switch.wav"],
+    "enter.wav": ["enter.wav", "key_enter.wav"],
+    "lock.wav": ["lock.mp3", "launch-wizard-lock.wav"],
+    "unlock.wav": ["unlock.mp3", "launch-wizard-unlock.wav"],
+}
+
+
+def build_pretranscoded_audio(tdir, tmp_dir):
+    """Pre-transcode theme WAVs to all APPLaunch slots (including MP3) during packaging."""
+    import subprocess
+    if not shutil.which("ffmpeg"):
+        return []
+    src_dir = os.path.join(tdir, "audio")
+    if not os.path.isdir(src_dir):
+        return []
+    out_files = []
+    os.makedirs(tmp_dir, exist_ok=True)
+    for src_name, targets in AUDIO_MAP.items():
+        src = os.path.join(src_dir, src_name)
+        if not os.path.isfile(src):
+            continue
+        for tname in targets:
+            rel = f"audio/{tname}"
+            if tname == src_name:
+                continue
+            dst = os.path.join(tmp_dir, tname)
+            if tname.lower().endswith(".mp3"):
+                r = subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-i", src,
+                     "-codec:a", "libmp3lame", "-ar", "44100", "-ac", "1", "-b:a", "128k", dst],
+                    check=False,
+                )
+                if r.returncode == 0 and os.path.isfile(dst):
+                    out_files.append((dst, rel))
+            else:
+                out_files.append((src, rel))
+    return out_files
 
 
 def sha256_file(path):
@@ -298,9 +339,17 @@ def main():
         meta, files = res
         pkg_name = f"{meta['id']}-{meta['version']}.ztheme"
         pkg_path = os.path.join(PKG_DIR, pkg_name)
+        tmp_audio = os.path.join(DIST_DIR, "_tmp_audio", meta["id"])
+        extra_audio = build_pretranscoded_audio(tdir, tmp_audio)
+        seen_rels = set()
         with zipfile.ZipFile(pkg_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            for full, rel in sorted(files, key=lambda x: x[1]):
+            for full, rel in sorted(files + extra_audio, key=lambda x: x[1]):
+                if rel in seen_rels:
+                    continue
+                seen_rels.add(rel)
                 zf.write(full, rel)
+        if os.path.isdir(tmp_audio):
+            shutil.rmtree(tmp_audio, ignore_errors=True)
 
         prev_file = "preview.png" if os.path.isfile(os.path.join(tdir, "preview.png")) else "wallpaper.png"
         prev_name = f"{meta['id']}.png"
