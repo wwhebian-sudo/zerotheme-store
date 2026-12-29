@@ -1,0 +1,19 @@
+{
+  "id": "cyber-green",
+  "name": "赛博黑绿",
+  "author": "hebian",
+  "version": "1.0.0",
+  "desc": "黑底荧光绿与科技网格",
+  "home_bg": "#070D0A",
+  "surface": "#0D1913",
+  "accent": "#00FF88",
+  "card_border_center": "#00FF88",
+  "card_border_side": "#18402E",
+  "title_text": "#E6FFF2",
+  "slider_bg": "#102219",
+  "toast_bg": "#0D3322",
+  "osd_bg": "#0C1A13",
+  "osd_bar_bg": "#1E3D2E",
+  "osd_border": "#00AA5B",
+  "loading_bg": "#0D3322"
+}

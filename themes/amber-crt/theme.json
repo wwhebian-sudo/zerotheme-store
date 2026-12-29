@@ -1,0 +1,19 @@
+{
+  "id": "amber-crt",
+  "name": "复古琥珀",
+  "author": "hebian",
+  "version": "1.0.0",
+  "desc": "怀旧终端琥珀与扫描线",
+  "home_bg": "#100B04",
+  "surface": "#1C1408",
+  "accent": "#FFB000",
+  "card_border_center": "#FFB000",
+  "card_border_side": "#4A3410",
+  "title_text": "#FFF3D6",
+  "slider_bg": "#261A08",
+  "toast_bg": "#3B2606",
+  "osd_bg": "#1E1508",
+  "osd_bar_bg": "#423012",
+  "osd_border": "#B87C00",
+  "loading_bg": "#3B2606"
+}

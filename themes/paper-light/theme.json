@@ -1,0 +1,19 @@
+{
+  "id": "paper-light",
+  "name": "极简纸白",
+  "author": "hebian",
+  "version": "1.0.0",
+  "desc": "温暖浅色纸感与琥珀橙",
+  "home_bg": "#F3EFE6",
+  "surface": "#E5DEC9",
+  "accent": "#D97706",
+  "card_border_center": "#D97706",
+  "card_border_side": "#B8AE99",
+  "title_text": "#221E18",
+  "slider_bg": "#D6CEB8",
+  "toast_bg": "#3B2F1E",
+  "osd_bg": "#EFE9DC",
+  "osd_bar_bg": "#C8BEAA",
+  "osd_border": "#B5A88F",
+  "loading_bg": "#3B2F1E"
+}

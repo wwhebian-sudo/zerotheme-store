@@ -1,0 +1,19 @@
+{
+  "id": "default",
+  "name": "原厂默认",
+  "author": "hebian",
+  "version": "1.0.0",
+  "desc": "官方纯黑极简风格",
+  "home_bg": "#000000",
+  "surface": "#16181D",
+  "accent": "#F2C94C",
+  "card_border_center": "#444444",
+  "card_border_side": "#222222",
+  "title_text": "#FFFFFF",
+  "slider_bg": "#212021",
+  "toast_bg": "#1F3A5F",
+  "osd_bg": "#20242C",
+  "osd_bar_bg": "#555C66",
+  "osd_border": "#3A404A",
+  "loading_bg": "#1F3A5F"
+}
