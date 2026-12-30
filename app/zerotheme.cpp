@@ -392,15 +392,15 @@ static void apply_custom_wallpaper(const std::string &path) {
 
 static std::vector<std::string> scan_wallpapers() {
     std::vector<std::string> out;
-    for (const auto &root : {user_wp_dir(), home_dir() + "/Pictures"}) {
-        if (!fs::exists(root)) continue;
-        std::error_code ec;
-        for (const auto &e : fs::recursive_directory_iterator(root, ec)) {
-            if (!e.is_regular_file()) continue;
-            std::string ext = e.path().extension().string();
-            std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
-            if (ext == ".png" || ext == ".jpg" || ext == ".jpeg") out.push_back(e.path().string());
-        }
+    // Only scan curated ZeroTheme wallpapers (exclude private ~/Pictures/DCIM/Camera photos)
+    std::string root = user_wp_dir();
+    if (!fs::exists(root)) return out;
+    std::error_code ec;
+    for (const auto &e : fs::directory_iterator(root, ec)) {
+        if (!e.is_regular_file()) continue;
+        std::string ext = e.path().extension().string();
+        std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+        if (ext == ".png" || ext == ".jpg" || ext == ".jpeg") out.push_back(e.path().string());
     }
     std::sort(out.begin(), out.end());
     return out;
@@ -691,13 +691,13 @@ static int run_gui() {
             } else {
                 int page = sel / 4;
                 int base = page * 4;
-                int cw = 150, ch = 57, gap_x = 8, gap_y = 6;
+                int cw = 150, ch = 53, gap_x = 8, gap_y = 4;
                 for (int slot = 0; slot < 4; ++slot) {
                     int idx = base + slot;
                     if (idx >= (int)themes.size()) break;
                     int col = slot % 2, row = slot / 2;
                     int cx = 6 + col * (cw + gap_x);
-                    int cy = 27 + row * (ch + gap_y);
+                    int cy = 26 + row * (ch + gap_y);
                     const ThemeMeta &t = themes[idx];
                     bool is_sel = (idx == sel);
                     bool is_cur = (t.id == active_id);
@@ -709,8 +709,8 @@ static int run_gui() {
                         cv.fill_rect(cx, cy, cw, ch, parse_hex(t.home_bg));
                     }
                     // Bottom translucent title overlay
-                    cv.fill_rect_alpha(cx, cy + ch - 18, cw, 18, {6, 10, 18}, 195);
-                    cv.draw_text(cx + 5, cy + ch - 15, t.name, fg, 10, cw - 36);
+                    cv.fill_rect_alpha(cx, cy + ch - 17, cw, 17, {6, 10, 18}, 195);
+                    cv.draw_text(cx + 5, cy + ch - 14, t.name, fg, 10, cw - 20);
                     // Accent swatch dot
                     cv.fill_rect(cx + cw - 12, cy + ch - 12, 7, 7, parse_hex(t.accent));
                     // Top badges
@@ -728,7 +728,8 @@ static int run_gui() {
                 std::string pg = en
                     ? (std::to_string(themes.size()) + " themes · " + std::to_string(page + 1) + "/" + std::to_string(pages))
                     : ("共 " + std::to_string(themes.size()) + " 套 · " + std::to_string(page + 1) + "/" + std::to_string(pages));
-                cv.draw_text(218, 138, pg, muted, 9);
+                cv.draw_text(8, 139, en ? "F/X/Z/C Move · Enter Detail" : "F/X/Z/C 移动 · Enter 详情", muted, 8);
+                cv.draw_text(218, 139, pg, accent, 8);
             }
         } else if (tab == 1) {
             // 2x2 Wallpaper Thumbnail Grid (matching Theme Store look!)
@@ -738,13 +739,13 @@ static int run_gui() {
             } else {
                 int page = sel_wp / 4;
                 int base = page * 4;
-                int cw = 150, ch = 57, gap_x = 8, gap_y = 6;
+                int cw = 150, ch = 53, gap_x = 8, gap_y = 4;
                 for (int slot = 0; slot < 4; ++slot) {
                     int idx = base + slot;
                     if (idx >= (int)wallpapers.size()) break;
                     int col = slot % 2, row = slot / 2;
                     int cx = 6 + col * (cw + gap_x);
-                    int cy = 27 + row * (ch + gap_y);
+                    int cy = 26 + row * (ch + gap_y);
                     bool is_sel = (idx == sel_wp);
                     if (const Image *th = get_thumb(wallpapers[idx], cw, ch)) {
                         cv.blit(cx, cy, *th);
@@ -757,8 +758,11 @@ static int run_gui() {
                     cv.draw_border(cx, cy, cw, ch, is_sel ? accent : line, is_sel ? 2 : 1);
                 }
                 int pages = ((int)wallpapers.size() + 3) / 4;
-                std::string pg = "壁纸 " + std::to_string(page + 1) + "/" + std::to_string(pages);
-                cv.draw_text(250, 138, pg, muted, 9);
+                std::string pg = en
+                    ? (std::to_string(wallpapers.size()) + " walls · " + std::to_string(page + 1) + "/" + std::to_string(pages))
+                    : ("共 " + std::to_string(wallpapers.size()) + " 张 · " + std::to_string(page + 1) + "/" + std::to_string(pages));
+                cv.draw_text(8, 139, en ? "F/X/Z/C Move · Enter Apply" : "F/X/Z/C 移动 · Enter 应用", muted, 8);
+                cv.draw_text(218, 139, pg, accent, 8);
             }
         } else {
             bool web_on = is_web_running();
