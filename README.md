@@ -1,3 +1,15 @@
+<!-- en-overview-added -->
+> **English Overview** · *Full Chinese documentation is preserved below.*
+
+# zerotheme-store
+
+Theme store & launcher customization hub for **M5Stack CardputerZero** (`320×170`).
+
+- **Hardware / Platform**: M5Stack CardputerZero (ARM64 Linux, 320×170)
+- **Author**: [Hebian (`wwhebian-sudo`)](https://github.com/wwhebian-sudo)
+
+---
+
 # ZeroTheme Store · Cardputer Zero 主题商店
 
 面向 M5Stack Cardputer Zero（`320×170`）的开源主题商店仓库。  
